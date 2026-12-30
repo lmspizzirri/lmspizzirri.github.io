@@ -96,40 +96,38 @@ header a{font-weight:600;font-size:16px;text-decoration:none;padding:12px 0}head
 <div id="tec"></div>
 
 <style>
-#caso{height:560vh;position:relative}
-#pin{position:sticky;top:0;height:100svh;min-height:580px;overflow:clip;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,4vh,56px)}
 .pick{display:flex;flex-wrap:wrap;gap:4px 28px}.pick button{font:600 16px/1 Archivo,sans-serif;min-height:44px;padding:0;background:none;border:0;border-bottom:3px solid transparent;color:inherit;opacity:.72;cursor:pointer}.pick [aria-pressed=true]{opacity:1;border-color:currentColor}
-#caso h2{max-width:15em}#caso .sub{margin-top:14px;color:var(--dim);max-width:36em}
-#rig{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;height:clamp(220px,34vh,380px);--p:0}
-.sys{position:relative;z-index:1;width:min(100%,290px);padding:20px;background:#171215;border:1px solid var(--line)}
-.sys b{display:block;font-size:19px}.sys small{font-size:14px;color:var(--dim)}
-.sys:last-child{border-color:var(--line)}
-#hub{justify-self:center;width:clamp(96px,13vw,158px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:400 clamp(26px,3.4vw,42px)/1 Anton,Impact,sans-serif;background:#1d1417;border:2px solid var(--line);z-index:3;transition:background .15s,color .15s,transform .25s}
-.hit #hub{background:var(--hot);color:#160504;transform:scale(1.12)}
-#outs{justify-self:end;display:grid;gap:clamp(18px,4vh,44px);width:min(100%,290px)}
-#outs .sys{transition:background .3s,border-color .3s,transform .3s}
-#outs .sys small::after{content:"esperando"}
-#outs .on{background:var(--wine);border-color:var(--hot);transform:translateX(-6px)}
-#outs .on small{color:#ffb3a4}#outs .on small::after{content:attr(data-ok)}
-#card{position:absolute;z-index:2;left:0;top:50%;width:min(24%,210px);padding:14px 16px;background:var(--bone);color:#160f10;font-weight:700;line-height:1.25;will-change:transform}
-#card small{display:block;font-weight:500;font-size:14px}
-#sparks{position:absolute;inset:-60px 0;width:100%;height:calc(100% + 120px);z-index:4;pointer-events:none}
-@media(max-height:720px){#caso h2{font-size:clamp(30px,8vh,56px)}}
-@media(max-width:760px){#rig{height:270px;grid-template-columns:27vw 1fr 34vw}.sys{padding:12px}.sys b{font-size:16px}.sys small{font-size:13px}#card{width:27vw;padding:10px;font-size:14px}#card small{font-size:13px}#hub{width:20vw}}
-@media (prefers-reduced-motion:reduce){#caso{height:auto}#pin{height:auto;padding-block:64px}}
+#caso{padding-block:clamp(64px,9vw,120px)}
+#caso .sub{margin:12px 0 0;color:#d9c9c2;max-width:44em;font-size:18px}
+#casos{display:none}
+#cenas{display:grid;gap:64px;margin-top:34px}
+.play{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center}
+.fone{background:var(--bone);color:#160f10;border-radius:28px;border:8px solid #2b2326;padding:16px 18px}
+.fone small{font-size:15px;color:#5d5051}.fone b{display:block;font-size:22px;line-height:1.2;margin:2px 0}
+.fone svg{display:block;width:100%;height:clamp(96px,17vh,150px);margin:12px 0;border-radius:14px;background:#e3d8ca}
+.fone u{display:grid;place-items:center;min-height:50px;border-radius:14px;background:var(--hot);color:#160504;font-weight:700;font-size:17px;text-decoration:none;transition:background .25s,color .25s,transform .25s}
+.play.foi .fone u{background:#160f10;color:var(--bone);transform:scale(.97)}
+.fone u::after{content:attr(data-a)}.play.foi .fone u::after{content:attr(data-b)}
+.play ul{display:grid;gap:10px}
+.play li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 16px;background:#1b1417;border:1px solid var(--line);padding:12px 18px;transition:opacity .35s,transform .35s,border-color .35s}
+.play i{grid-row:span 3;width:38px;height:38px;border-radius:50%;background:var(--hot);display:grid;place-items:center}
+.play li b{font-size:19px;line-height:1.3}.play li span{font-size:16px;line-height:1.45}.play li em{font-style:normal;font-size:15px;line-height:1.4;color:var(--dim)}
+.play li.ok{border-color:var(--hot)}
+.fim{margin-top:14px;font-size:clamp(20px,2vw,25px);font-weight:700;line-height:1.3;transition:opacity .35s}
+@media(min-width:821px){.play{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,72px)}}
+#caso.gira{height:520vh;padding:0}
+.gira #pino{position:sticky;top:0;height:100vh;display:grid;align-content:center;overflow:clip}
+.gira h2{font-size:min(5vw,9vh,68px)}.gira #casos{display:flex;margin-top:10px}
+.gira #cenas{margin-top:14px;gap:0}.gira .play{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .3s,transform .3s,visibility .3s}
+.gira .play.on{opacity:1;visibility:visible;transform:none}
+.gira .play li:not(.ok){opacity:.2;transform:translateX(14px)}.gira .play:not(.tudo) .fim{opacity:0}
 </style>
-<section id="caso"><div id="pin">
-  <div class="w" style="width:100%"><h2>O que era feito na mão passa a andar sozinho.</h2>
-  <p class="sub">Uma coisa acontece e o resto anda junto: seus sistemas se atualizam e as pessoas certas são avisadas.</p></div>
-  <div class="w" style="width:100%"><div id="rig">
-    <div class="sys"><b id="de">Loja virtual</b><small id="de2">compra aprovada</small></div>
-    <div id="hub"><svg viewBox="0 0 24 24" width="46%" aria-label="automação"><path fill="currentColor" d="M14 1 4 14h6l-1.500 9L20 9.500h-6.500z"/></svg></div>
-    <div id="outs"><div class="sys"><b>Estoque</b><small></small></div><div class="sys"><b>Cliente</b><small></small></div></div>
-    <div id="card"><span id="ct">Pedido novo</span></div>
-    <canvas id="sparks" aria-hidden="true"></canvas>
-  </div></div>
-  <div class="w" style="width:100%"><div class="pick" id="casos"></div></div>
-</div></section>
+<section id="caso"><div id="pino"><div class="w" style="width:100%">
+  <h2>O cliente pede. O resto acontece sozinho.</h2>
+  <p class="sub">Automação é isso: aquelas tarefas chatas que alguém faz toda vez passam a ser feitas pelo computador. Role a página e acompanhe.</p>
+  <div class="pick" id="casos"></div>
+  <div id="cenas"></div>
+</div></div></section>
 
 <style>
 #trabalhos{background:var(--hot);color:#160504;padding-block:clamp(64px,9vw,120px)}
@@ -281,31 +279,34 @@ setTimeout(loop,calm?0:start-performance.now()+600);
    gl.drawArrays(gl.POINTS,0,N)};
   size();new ResizeObserver(size).observe(top_);if(!calm)requestAnimationFrame(draw)}}
 
-// caso: a rolagem leva a ficha do RM até o n8n, que dispara nos dois sistemas
-const caso=$('#caso'),rig=$('#rig'),card=$('#card'),hub=$('#hub'),outs=[...document.querySelectorAll('#outs .sys')],sp=$('#sparks'),sx=sp.getContext('2d');
-let bits=[],was=0,busy=false;
-const mid=e=>{const a=e.getBoundingClientRect(),b=sp.getBoundingClientRect();return[a.left-b.left+a.width/2,a.top-b.top+a.height/2]};
-const burst=()=>{const[x,y]=mid(hub),to=outs.map(mid);
-  for(let i=0;i<150;i++){const a=Math.random()*6.28,v=3+Math.random()*11;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.8,l:1,r:3+Math.random()*7,to:i%3?null:to[i%2],q:a})}
-  if(!busy){busy=true;requestAnimationFrame(fly)}};
-const fly=()=>{const r=Math.min(devicePixelRatio||1,2);if(sp.width!==Math.round(sp.clientWidth*r)){sp.width=Math.round(sp.clientWidth*r);sp.height=Math.round(sp.clientHeight*r)}
-  sx.setTransform(r,0,0,r,0,0);sx.clearRect(0,0,sp.clientWidth,sp.clientHeight);
-  bits=bits.filter(b=>(b.l-=b.to&&Math.hypot(b.to[0]-b.x,b.to[1]-b.y)<26?.12:.017)>0);
-  for(const b of bits){if(b.to){b.vx+=(b.to[0]-b.x)*.006;b.vy+=(b.to[1]-b.y)*.006}b.vx*=.93;b.vy*=.93;b.x+=b.vx;b.y+=b.vy;b.q+=.12;sx.save();sx.globalAlpha=b.l;sx.translate(b.x,b.y);sx.rotate(b.q);sx.fillStyle=b.to?'#f2ece2':'#ff4528';sx.fillRect(-b.r/2,-b.r/2,b.r,b.r*.6);sx.restore()}
-  if(bits.length)requestAnimationFrame(fly);else busy=false};
-const flows=[['Loja','Loja virtual','compra aprovada','Pedido novo',['Estoque','baixado'],['Cliente','avisado no WhatsApp']],
- ['Prestador de serviço','Site','formulário enviado','Contato novo',['Vendas','cadastrado no funil'],['Equipe','avisada na hora']],
- ['Empresa','Financeiro','fatura vencendo','Cobrança',['Cliente','lembrete enviado'],['Relatório','atualizado']]];
-const casos=$('#casos');casos.innerHTML=flows.map((f,i)=>`<button type="button" id="f${i}">${f[0]}</button>`).join('');
-let on=-1;const load=k=>{if(k===on)return;on=k;was=0;const f=flows[k];$('#de').textContent=f[1];$('#de2').textContent=f[2];$('#ct').textContent=f[3];outs.forEach((o,i)=>{o.firstElementChild.textContent=f[4+i][0];o.lastElementChild.dataset.ok=f[4+i][1]});[...casos.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k))};
-casos.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.id.slice(1);if(calm)return load(k);const h=caso.offsetHeight-innerHeight;scrollTo({top:caso.offsetTop+h*(k+.66)/3})};
-const scene=()=>{const r=caso.getBoundingClientRect(),all=clamp(-r.top/(r.height-innerHeight),0,.9999)*3;if(!calm||on<0)load(calm?0:Math.floor(all));
-  const p=calm?1:all%1,go=clamp((p-.06)/.4),e=go*go*(3-2*go),R=rig.getBoundingClientRect(),h=hub.getBoundingClientRect(),dist=h.left-R.left+h.width/2-card.offsetWidth/2,base=rig.firstElementChild.offsetHeight/2+14;
-  card.style.transform=`translate(${e*dist}px,${(1-e)*base-(e*card.offsetHeight/2)}px) rotate(${e*7}deg) scale(${1-clamp((go-.8)/.2)*.75})`;
-  card.style.opacity=go>=.99?0:1;
-  const hit=p>=.46;rig.classList.toggle('hit',hit&&p<.6||calm);outs[0].classList.toggle('on',p>=.51);outs[1].classList.toggle('on',p>=.58);
-  if(hit&&was<.46&&!calm)burst();was=p};
-addEventListener('scroll',scene,{passive:true});addEventListener('resize',scene);scene();
+// automação: a pessoa aperta o botão e vê o que acontece sozinho
+const pics=['<path d="M70 30 96 18q24 16 48 0l26 12 22 30-22 14-8-11v55H78V63l-8 11-22-14z" fill="#2563d9"/><path d="M96 18q24 16 48 0" fill="none" stroke="#143a86" stroke-width="5"/>',
+ '<rect x="62" y="24" width="116" height="92" rx="10" fill="#ff4528"/><rect x="62" y="24" width="116" height="26" rx="10" fill="#8d1c0c"/><path d="M88 14v20M152 14v20" stroke="#160f10" stroke-width="7" stroke-linecap="round"/><path d="m98 82 16 15 29-30" fill="none" stroke="#f2ece2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>',
+ '<path d="M66 28h12v16q8 6 8 16v56H58V60q0-10 8-16zM96 28h12v16q8 6 8 16v56H88V60q0-10 8-16zM126 28h12v16q8 6 8 16v56h-28V60q0-10 8-16zM156 28h12v16q8 6 8 16v56h-28V60q0-10 8-16z" fill="#7a3b12"/><path d="M66 22h12v8H66zM96 22h12v8H96zM126 22h12v8h-12zM156 22h12v8h-12z" fill="#160f10"/><rect x="46" y="76" width="142" height="44" rx="5" fill="#ff4528"/><rect x="92" y="86" width="50" height="12" rx="6" fill="#8d1c0c"/>'];
+const flows=[
+ {n:'Loja',q:'Ana está comprando',t:'Camiseta azul, R$ 79',b:'Fazer pedido',d:'Pedido feito!',f:'Você só precisou embalar.',l:[
+  ['A Ana recebe a confirmação','Mensagem no WhatsApp: “Ana, recebemos seu pedido!”','Antes: alguém parava para responder.'],
+  ['O estoque se atualiza','Camiseta azul: tinha 8, agora tem 7.','Antes: contar e anotar na mão.'],
+  ['A venda entra na planilha','Ana, camiseta azul, R$ 79, hoje.','Antes: digitar tudo no fim do dia.']]},
+ {n:'Salão',q:'Bia está marcando horário',t:'Corte, sexta às 15h',b:'Marcar horário',d:'Horário marcado!',f:'Você não largou a tesoura para atender telefone.',l:[
+  ['O horário vai para a agenda','Sexta, 15h: Bia, corte.','Antes: atender ligação e anotar no caderno.'],
+  ['A Bia recebe um lembrete','Na quinta: “Bia, seu corte é amanhã às 15h. Confirma?”','Antes: ligar para uma por uma.'],
+  ['Se ela desmarcar, o horário reabre','Outra cliente já pode marcar no lugar.','Antes: a cadeira ficava vazia.']]},
+ {n:'Depósito de bebidas',q:'Carlos pede pelo celular',t:'2 caixas de cerveja e gelo',b:'Fazer pedido',d:'Pedido feito!',f:'Você só separou a mercadoria.',l:[
+  ['O pedido chega completo','2 caixas de cerveja, 1 saco de gelo, com o endereço e a forma de pagamento.','Antes: anotar ligação no meio do movimento.'],
+  ['O entregador já sabe para onde ir','No celular dele: o endereço do Carlos e quanto receber.','Antes: explicar tudo por telefone.'],
+  ['O sistema avisa antes de faltar','“Restam 5 caixas de cerveja. Hora de pedir mais.”','Antes: descobrir com a geladeira vazia.']]}];
+const caso=$('#caso'),casos=$('#casos'),cenas=$('#cenas');
+casos.innerHTML=flows.map((f,i)=>`<button type="button" id="f${i}">${f.n}</button>`).join('');
+cenas.innerHTML=flows.map((f,k)=>`<div class="play"><div class="fone"><small>${f.q}</small><b>${f.t}</b><svg viewBox="0 0 240 130" aria-hidden="true">${pics[k]}</svg><u data-a="${f.b}" data-b="${f.d}"></u></div><div><ul>${f.l.map(x=>`<li><i><svg viewBox="0 0 24 24" width="23" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500" fill="none" stroke="#160504" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>${x[0]}</b><span>${x[1]}</span><em>${x[2]}</em></li>`).join('')}</ul><p class="fim">${f.f}</p></div></div>`).join('');
+const plays=[...cenas.children],K3=plays.length;let gira=false;
+// na tela grande a cena fica parada e a rolagem conta a história; no celular os três exemplos vêm em sequência
+const conta=()=>{if(!gira)return;const r=caso.getBoundingClientRect(),all=clamp(-r.top/(r.height-innerHeight),0,.9999)*K3,k=Math.floor(all),p=all-k;
+  plays.forEach((x,i)=>{x.classList.toggle('on',i===k);x.classList.toggle('foi',i<k||i===k&&p>.1);[...x.querySelectorAll('li')].forEach((l,n)=>l.classList.toggle('ok',i<k||i===k&&p>.2+n*.17));x.classList.toggle('tudo',i<k||i===k&&p>.68)});
+  [...casos.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k))};
+const modo=()=>{gira=!calm&&innerWidth>820&&innerHeight>=620;caso.classList.toggle('gira',gira);if(gira)conta();else plays.forEach(x=>{x.classList.add('foi');x.querySelectorAll('li').forEach(l=>l.classList.add('ok'))})};
+casos.onclick=e=>{const b=e.target.closest('button');if(b)scrollTo({top:caso.offsetTop+(caso.offsetHeight-innerHeight)*(+b.id.slice(1)+.8)/K3})};
+addEventListener('scroll',conta,{passive:true});addEventListener('resize',modo);modo();
 }
 </script>
 </body>
