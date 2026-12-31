@@ -106,9 +106,12 @@ header a{font-weight:600;font-size:16px;text-decoration:none;padding:12px 0}head
 .fone{background:var(--bone);color:#160f10;border-radius:28px;border:8px solid #2b2326;padding:16px 18px}
 .fone small{font-size:15px;color:#5d5051}.fone b{display:block;font-size:22px;line-height:1.2;margin:2px 0}
 .fone svg{display:block;width:100%;height:clamp(96px,17vh,150px);margin:12px 0;border-radius:14px;background:#e3d8ca}
-.fone u{display:grid;place-items:center;min-height:50px;border-radius:14px;background:var(--hot);color:#160504;font-weight:700;font-size:17px;text-decoration:none;transition:background .25s,color .25s,transform .25s}
-.play.foi .fone u{background:#160f10;color:var(--bone);transform:scale(.97)}
-.fone u::after{content:attr(data-a)}.play.foi .fone u::after{content:attr(data-b)}
+.fone button{width:100%;border:0;padding:0;font-family:inherit;cursor:pointer;display:grid;place-items:center;min-height:50px;border-radius:14px;background:var(--hot);color:#160504;font-weight:700;font-size:17px;text-decoration:none;transition:background .25s,color .25s,transform .25s}
+.play.foi .fone button{background:#160f10;color:var(--bone);transform:scale(.97);cursor:default}
+.play:not(.foi) .fone button{animation:chama 1.8s ease-out infinite}.play:not(.foi) .fone button:hover{background:#ff6147}.fone button:active{transform:scale(.94)}
+@keyframes chama{from{box-shadow:0 0 0 0 #ff4528b0}70%,to{box-shadow:0 0 0 16px #ff452800}}
+.play li.pula{animation:pula .45s cubic-bezier(.2,.9,.2,1) both}@keyframes pula{from{opacity:.15;transform:translateX(18px)}}
+.fone button::after{content:attr(data-a)}.play.foi .fone button::after{content:attr(data-b)}
 .play ul{display:grid;gap:10px}
 .play li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 16px;background:#1b1417;border:1px solid var(--line);padding:12px 18px;transition:opacity .35s,transform .35s,border-color .35s}
 .play i{grid-row:span 3;width:38px;height:38px;border-radius:50%;background:var(--hot);display:grid;place-items:center}
@@ -125,7 +128,7 @@ header a{font-weight:600;font-size:16px;text-decoration:none;padding:12px 0}head
 </style>
 <section id="caso"><div id="pino"><div class="w" style="width:100%">
   <h2>O cliente pede. O resto acontece sozinho.</h2>
-  <p class="sub">Automação é isso: aquelas tarefas chatas que alguém faz toda vez passam a ser feitas pelo computador. Role a página e acompanhe.</p>
+  <p class="sub">Automação é isso: aquelas tarefas chatas que alguém faz toda vez passam a ser feitas pelo computador. Clique no botão do celular ou role a página para ver.</p>
   <div class="pick" id="casos"></div>
   <div id="cenas"></div>
 </div></div></section>
@@ -324,14 +327,23 @@ const flows=[
   ['O sistema avisa antes de faltar','“Restam 5 caixas de cerveja. Hora de pedir mais.”','Antes: descobrir com a geladeira vazia.']]}];
 const caso=$('#caso'),casos=$('#casos'),cenas=$('#cenas');
 casos.innerHTML=flows.map((f,i)=>`<button type="button" id="f${i}">${f.n}</button>`).join('');
-cenas.innerHTML=flows.map((f,k)=>`<div class="play"><div class="fone"><small>${f.q}</small><b>${f.t}</b><svg viewBox="0 0 240 130" aria-hidden="true">${pics[k]}</svg><u data-a="${f.b}" data-b="${f.d}"></u></div><div><ul>${f.l.map(x=>`<li><i><svg viewBox="0 0 24 24" width="23" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500" fill="none" stroke="#160504" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>${x[0]}</b><span>${x[1]}</span><em>${x[2]}</em></li>`).join('')}</ul><p class="fim">${f.f}</p></div></div>`).join('');
+cenas.innerHTML=flows.map((f,k)=>`<div class="play"><div class="fone"><small>${f.q}</small><b>${f.t}</b><svg viewBox="0 0 240 130" aria-hidden="true">${pics[k]}</svg><button type="button" data-k="${k}" data-a="${f.b}" data-b="${f.d}"></button></div><div><ul>${f.l.map(x=>`<li><i><svg viewBox="0 0 24 24" width="23" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500" fill="none" stroke="#160504" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>${x[0]}</b><span>${x[1]}</span><em>${x[2]}</em></li>`).join('')}</ul><p class="fim">${f.f}</p></div></div>`).join('');
 const plays=[...cenas.children],K3=plays.length;let gira=false;
 // na tela grande a cena fica parada e a rolagem conta a história; no celular os três exemplos vêm em sequência
 const conta=()=>{if(!gira)return;const r=caso.getBoundingClientRect(),all=clamp(-r.top/(r.height-innerHeight),0,.9999)*K3,k=Math.floor(all),p=all-k;
   plays.forEach((x,i)=>{x.classList.toggle('on',i===k);x.classList.toggle('foi',i<k||i===k&&p>.1);[...x.querySelectorAll('li')].forEach((l,n)=>l.classList.toggle('ok',i<k||i===k&&p>.2+n*.17));x.classList.toggle('tudo',i<k||i===k&&p>.68)});
   [...casos.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k))};
-const modo=()=>{gira=!calm&&innerWidth>820&&innerHeight>=620;caso.classList.toggle('gira',gira);if(gira)conta();else plays.forEach(x=>{x.classList.add('foi');x.querySelectorAll('li').forEach(l=>l.classList.add('ok'))})};
+const modo=()=>{gira=!calm&&innerWidth>820&&innerHeight>=620;caso.classList.toggle('gira',gira);if(gira)conta();else plays.forEach(x=>x.classList.add('tudo'))};
 casos.onclick=e=>{const b=e.target.closest('button');if(b)scrollTo({top:caso.offsetTop+(caso.offsetHeight-innerHeight)*(+b.id.slice(1)+.8)/K3})};
+// clicar no botão do celular faz o pedido: na tela grande a página corre até o fim do exemplo; no celular os passos acendem um a um
+let corre=0;const para=()=>cancelAnimationFrame(corre);
+['wheel','touchstart','keydown','pointerdown'].forEach(n=>addEventListener(n,para,{passive:true}));
+cenas.onclick=e=>{const b=e.target.closest('.fone button');if(!b)return;const k=+b.dataset.k,x=plays[k],L=[...x.querySelectorAll('li')];
+  if(gira){const de=scrollY,ate=caso.offsetTop+(caso.offsetHeight-innerHeight)*(k+.8)/K3,t0=performance.now();if(de>=ate-4)return;para();
+    const vai=t=>{const q=clamp((t-t0)/2200);scrollTo({top:de+(ate-de)*(1-(1-q)**1.6),behavior:'instant'});if(q<1)corre=requestAnimationFrame(vai)};corre=requestAnimationFrame(vai);return}
+  if(x.classList.contains('foi'))return;x.classList.add('foi');
+  if(innerWidth<=820)L[0].scrollIntoView({block:'center',behavior:calm?'instant':'smooth'});
+  L.forEach((l,n)=>setTimeout(()=>l.classList.add('ok','pula'),calm?0:350+n*550))};
 addEventListener('scroll',conta,{passive:true});addEventListener('resize',modo);modo();
 }
 </script>
